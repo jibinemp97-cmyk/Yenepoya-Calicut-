@@ -1,0 +1,6 @@
+{
+  "name": "Yenepoya Institute of Emerging Technologies & Management",
+  "description": "Official institute portal for Yenepoya Institute of Emerging Technologies & Management (YIETM), Calicut, Kerala — offering industry-partnered programmes in Global Finance, Cybersecurity, Data Analytics, and Applied AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
