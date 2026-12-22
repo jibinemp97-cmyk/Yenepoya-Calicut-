@@ -1,10 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, ChevronDown, Download, Play } from 'lucide-react';
 import type { Programme } from '../../data/instituteData';
-import {
-  downloadProgrammeFactSheet,
-  type ProgrammeRichDetail,
-} from '../../data/programmeDetailsData';
+import type { ProgrammeRichDetail } from '../../data/programmeDetailsData';
 import type { ActiveMediaPreview } from '../ProgrammeMediaModal';
 
 interface CareerAndPeopleSectionsProps {
@@ -12,6 +9,7 @@ interface CareerAndPeopleSectionsProps {
   detail: ProgrammeRichDetail;
   onOpenMedia: (media: ActiveMediaPreview) => void;
   onRequestBrochureOrGuidance: () => void;
+  onOpenBrochureDownload: () => void;
 }
 
 export function CareerAndPeopleSections({
@@ -19,6 +17,7 @@ export function CareerAndPeopleSections({
   detail,
   onOpenMedia,
   onRequestBrochureOrGuidance,
+  onOpenBrochureDownload,
 }: CareerAndPeopleSectionsProps) {
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
@@ -236,11 +235,11 @@ export function CareerAndPeopleSections({
                 {brochure.actionType === 'download' ? (
                   <button
                     type="button"
-                    onClick={() => downloadProgrammeFactSheet(programme, detail)}
+                    onClick={onOpenBrochureDownload}
                     className="inline-flex items-center justify-center gap-2 px-4 py-2.5 text-xs font-semibold text-[#0B2A4A] bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                   >
                     <Download className="w-4 h-4" aria-hidden="true" />
-                    <span>Download Sheet</span>
+                    <span>Download Full Brochure</span>
                   </button>
                 ) : (
                   <button

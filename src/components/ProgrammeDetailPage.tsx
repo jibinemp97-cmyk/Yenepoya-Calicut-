@@ -1,10 +1,8 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, Download } from 'lucide-react';
 import { PARTNERS, PROGRAMMES, type Programme } from '../data/instituteData';
-import {
-  downloadProgrammeFactSheet,
-  getProgrammeRichDetail,
-} from '../data/programmeDetailsData';
+import { getProgrammeRichDetail } from '../data/programmeDetailsData';
+import { BrochureDownloadModal } from './BrochureDownloadModal';
 import { CareerAndPeopleSections } from './detail/CareerAndPeopleSections';
 import { CourseInfoSections } from './detail/CourseInfoSections';
 import { ProgrammeMediaModal, type ActiveMediaPreview } from './ProgrammeMediaModal';
@@ -36,6 +34,7 @@ export function ProgrammeDetailPage({
 }: ProgrammeDetailPageProps) {
   const [activeSection, setActiveSection] = useState<string>(SECTION_NAV_ITEMS[0].id);
   const [activeMedia, setActiveMedia] = useState<ActiveMediaPreview | null>(null);
+  const [brochureModalOpen, setBrochureModalOpen] = useState(false);
 
   const partner = PARTNERS.find((p) => p.id === programme.partnerId);
   const detail = getProgrammeRichDetail(programme);
@@ -46,6 +45,7 @@ export function ProgrammeDetailPage({
   useEffect(() => {
     setActiveSection(SECTION_NAV_ITEMS[0].id);
     setActiveMedia(null);
+    setBrochureModalOpen(false);
   }, [programme.slug]);
 
   useEffect(() => {
@@ -133,19 +133,18 @@ export function ProgrammeDetailPage({
                 <button
                   type="button"
                   onClick={() => onApplyForProgramme(programme.slug)}
-                  className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-[#5CA618] hover:bg-[#4D8E12] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="inline-flex items-center justify-center px-6 py-3 text-sm font-semibold text-white bg-[#5CA618] hover:bg-[#4D8E12] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  <span>Enquire / Apply Now</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  Apply Now
                 </button>
 
                 <button
                   type="button"
-                  onClick={() => downloadProgrammeFactSheet(programme, detail)}
-                  className="inline-flex items-center gap-2 px-4 py-3 text-sm font-semibold text-[#0B2A4A] bg-white hover:bg-slate-50 border border-slate-300 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  onClick={() => setBrochureModalOpen(true)}
+                  className="inline-flex items-center gap-2 px-4 py-3 text-sm font-semibold text-[#0B2A4A] bg-white hover:bg-slate-50 border border-[#0099DB] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   <Download className="w-4 h-4" aria-hidden="true" />
-                  <span>Fact Sheet</span>
+                  <span>Download Full Brochure</span>
                 </button>
               </div>
 
@@ -172,12 +171,6 @@ export function ProgrammeDetailPage({
                   <div className="py-3.5 flex items-baseline justify-between gap-4">
                     <dt className="text-slate-500">Duration</dt>
                     <dd className="font-mono font-medium text-[#0B2A4A] text-right">{programme.duration}</dd>
-                  </div>
-                  <div className="py-3.5 flex items-baseline justify-between gap-4">
-                    <dt className="text-slate-500">Approved Intake</dt>
-                    <dd className="font-mono font-medium text-[#0B2A4A] tabular-nums text-right">
-                      {programme.intake} Seats
-                    </dd>
                   </div>
                   <div className="py-3.5 flex items-baseline justify-between gap-4">
                     <dt className="text-slate-500">Programme Fee</dt>
@@ -249,6 +242,7 @@ export function ProgrammeDetailPage({
         detail={detail}
         onOpenMedia={setActiveMedia}
         onRequestBrochureOrGuidance={() => onApplyForProgramme(programme.slug)}
+        onOpenBrochureDownload={() => setBrochureModalOpen(true)}
       />
 
       {/* Bottom Enquiry CTA Strip */}
@@ -265,10 +259,9 @@ export function ProgrammeDetailPage({
           <button
             type="button"
             onClick={() => onApplyForProgramme(programme.slug)}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#0B2A4A] bg-white hover:bg-slate-100 rounded-lg shadow-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center justify-center px-6 py-3.5 text-sm font-semibold text-[#0B2A4A] bg-white hover:bg-slate-100 rounded-lg shadow-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <span>Enquire / Apply Now</span>
-            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            Apply Now
           </button>
         </div>
       </section>
@@ -307,6 +300,14 @@ export function ProgrammeDetailPage({
         media={activeMedia}
         onClose={() => setActiveMedia(null)}
         onRequestWalkthrough={() => onApplyForProgramme(programme.slug)}
+      />
+
+      {/* OTP-Gated Brochure Download Modal */}
+      <BrochureDownloadModal
+        isOpen={brochureModalOpen}
+        programme={programme}
+        detail={detail}
+        onClose={() => setBrochureModalOpen(false)}
       />
     </main>
   );

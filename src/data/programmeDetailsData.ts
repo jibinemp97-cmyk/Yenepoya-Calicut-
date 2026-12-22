@@ -396,7 +396,7 @@ export const PROGRAMME_RICH_DETAILS: Record<string, ProgrammeRichDetail> = {
           id: 'bcom-acca-factsheet',
           title: 'B.Com + ACCA Programme Fact Sheet',
           format: 'Printable Brochure · HTML',
-          description: 'Complete snapshot of fee schedule, 180-seat intake, eligibility, syllabus roadmap, and partner roles.',
+          description: 'Complete snapshot of fee schedule, eligibility, syllabus roadmap, and partner roles.',
           actionType: 'download',
         },
         {
@@ -450,7 +450,7 @@ export const PROGRAMME_RICH_DETAILS: Record<string, ProgrammeRichDetail> = {
         },
       ],
       approvedHighlights: [
-        { label: 'Approved Intake', value: '180 Seats', note: '2027 Calicut Cohort' },
+        { label: 'Campus', value: 'Calicut', note: '2027 Cohort' },
         { label: 'Programme Fee', value: '₹4,50,000', note: '₹25,000 Registration' },
         { label: 'Duration', value: '3 Years', note: 'Full-time On-campus' },
         { label: 'Partner Support', value: 'ACCA Team', note: 'Global Finance Track' },
@@ -702,7 +702,7 @@ function buildDefaultDetail(prog: Programme): ProgrammeRichDetail {
           id: `${prog.slug}-factsheet`,
           title: `${prog.shortTitle} Programme Fact Sheet`,
           format: 'Printable Brochure · HTML',
-          description: `Overview of ${prog.intake}-seat intake, ${prog.tuitionFee} fee structure, syllabus phases, and career pathways.`,
+          description: `Overview of ${prog.tuitionFee} fee structure, syllabus phases, eligibility, and career pathways.`,
           actionType: 'download',
         },
         {
@@ -756,7 +756,7 @@ function buildDefaultDetail(prog: Programme): ProgrammeRichDetail {
         },
       ],
       approvedHighlights: [
-        { label: 'Approved Intake', value: `${prog.intake} Seats`, note: '2027 Calicut Cohort' },
+        { label: 'Campus', value: 'Calicut', note: '2027 Cohort' },
         { label: 'Programme Fee', value: prog.tuitionFee, note: `${prog.registrationFee} Registration` },
         { label: 'Duration', value: prog.duration, note: 'On-campus Delivery' },
         { label: 'Learning Partner', value: prog.partnerName, note: prog.credentialType },
@@ -769,8 +769,8 @@ function buildDefaultDetail(prog: Programme): ProgrammeRichDetail {
           answer: `The approved programme fee is ${prog.tuitionFee} with a registration fee of ${prog.registrationFee}. Speak with our Calicut admissions advisor for installment timelines.`,
         },
         {
-          question: `How many seats are available for ${prog.shortTitle} in 2027?`,
-          answer: `The approved intake for the Calicut campus cohort is ${prog.intake} seats. Early enquiry is recommended for priority counselling.`,
+          question: `How can I apply for ${prog.shortTitle} in 2027?`,
+          answer: `Click Apply Now on this page to speak with our Calicut admissions advisor and complete your enquiry for the 2027 cohort.`,
         },
         {
           question: 'Do I need prior industry experience before joining?',
@@ -789,7 +789,7 @@ function buildDefaultDetail(prog: Programme): ProgrammeRichDetail {
       differentiators: [
         `Anchored by Yenepoya (Deemed to be University) with applied industry delivery from ${prog.partnerName}.`,
         'High-touch Calicut campus labs emphasizing demonstrable portfolios over rote memorization.',
-        'Transparent fee schedule, approved intake limits, and honest placement facilitation commitments.',
+        'Transparent fee schedule and honest placement facilitation commitments.',
       ],
     },
   };
@@ -826,7 +826,6 @@ export function downloadProgrammeFactSheet(programme: Programme, detail: Program
     <tr><th>Learning Partner</th><td>${programme.partnerName}</td></tr>
     <tr><th>Credential Type</th><td>${programme.credentialType}</td></tr>
     <tr><th>Duration</th><td>${programme.duration} (${detail.learningHours})</td></tr>
-    <tr><th>Approved Intake</th><td>${programme.intake} Seats</td></tr>
     <tr><th>Programme Fee</th><td>${programme.tuitionFee} (Registration: ${programme.registrationFee})</td></tr>
     <tr><th>Eligibility</th><td>${programme.eligibility}</td></tr>
   </table>

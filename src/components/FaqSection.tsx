@@ -13,9 +13,9 @@ const FAQS: FaqItem[] = [
       'Yenepoya Calicut offers nine industry-integrated programmes across Commerce & Accounting (B.Com + ACCA, B.Com + CMA, CAT), Technology & Data (Cyber Security, Data Analytics, IT Infrastructure Management), and Applied AI (Agent Engineering, AI Automation, AI Powered Growth & Digital Marketing).',
   },
   {
-    question: 'Where can I check course duration, fees, and seat intake?',
+    question: 'Where can I check course duration, fees, and eligibility?',
     answer:
-      'Click any of the nine programme cards in the directory above to open its dedicated course page. Each course page shows the approved seat intake, duration, programme fee, registration fee, eligibility, and core syllabus areas.',
+      'Click any of the nine programme cards in the directory above to open its dedicated course page. Each course page shows the duration, programme fee, registration fee, eligibility, and core syllabus areas.',
   },
   {
     question: 'How do Yenepoya and the industry partners work together?',

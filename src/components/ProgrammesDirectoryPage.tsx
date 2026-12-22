@@ -61,7 +61,7 @@ export function ProgrammesDirectoryPage({
               Programmes &amp; Partner Pathways
             </h1>
             <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-              Browse all nine programmes offered at Yenepoya Calicut across our four specialist partners. Select any programme to view full curriculum focus, fee structure, and seat intake.
+              Browse all nine programmes offered at Yenepoya Calicut across our four specialist partners. Select any programme to view full curriculum focus and fee structure.
             </p>
           </div>
 
