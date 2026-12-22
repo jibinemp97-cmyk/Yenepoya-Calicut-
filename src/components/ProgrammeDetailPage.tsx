@@ -1,5 +1,13 @@
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowLeft, ArrowRight, Download } from 'lucide-react';
 import { PARTNERS, PROGRAMMES, type Programme } from '../data/instituteData';
+import {
+  downloadProgrammeFactSheet,
+  getProgrammeRichDetail,
+} from '../data/programmeDetailsData';
+import { CareerAndPeopleSections } from './detail/CareerAndPeopleSections';
+import { CourseInfoSections } from './detail/CourseInfoSections';
+import { ProgrammeMediaModal, type ActiveMediaPreview } from './ProgrammeMediaModal';
 
 interface ProgrammeDetailPageProps {
   programme: Programme;
@@ -9,6 +17,16 @@ interface ProgrammeDetailPageProps {
   onApplyForProgramme: (slug: string) => void;
 }
 
+const SECTION_NAV_ITEMS = [
+  { id: 'course-information', label: '01 Course Info' },
+  { id: 'industry-collaborations', label: '02 Collaborations' },
+  { id: 'internships-exposure', label: '03 Internships' },
+  { id: 'placements-careers', label: '04 Placements' },
+  { id: 'faculty-team', label: '05 Faculty' },
+  { id: 'resources-media', label: '06 Media & Brochures' },
+  { id: 'additional-info', label: '07 Support & FAQs' },
+];
+
 export function ProgrammeDetailPage({
   programme,
   onBackHome,
@@ -16,10 +34,48 @@ export function ProgrammeDetailPage({
   onOpenProgramme,
   onApplyForProgramme,
 }: ProgrammeDetailPageProps) {
+  const [activeSection, setActiveSection] = useState<string>(SECTION_NAV_ITEMS[0].id);
+  const [activeMedia, setActiveMedia] = useState<ActiveMediaPreview | null>(null);
+
   const partner = PARTNERS.find((p) => p.id === programme.partnerId);
+  const detail = getProgrammeRichDetail(programme);
   const siblingProgrammes = PROGRAMMES.filter(
     (item) => item.directionId === programme.directionId && item.slug !== programme.slug
   );
+
+  useEffect(() => {
+    setActiveSection(SECTION_NAV_ITEMS[0].id);
+    setActiveMedia(null);
+  }, [programme.slug]);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length > 0) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-25% 0px -60% 0px', threshold: 0.05 }
+    );
+
+    SECTION_NAV_ITEMS.forEach(({ id }) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, [programme.slug]);
+
+  const jumpToSection = (sectionId: string) => {
+    setActiveSection(sectionId);
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   return (
     <main className="bg-white min-h-screen">
@@ -51,7 +107,7 @@ export function ProgrammeDetailPage({
         </div>
       </div>
 
-      {/* Course Header & Overview */}
+      {/* Course Header & Specifications */}
       <section className="border-b border-slate-200 py-12 lg:py-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
@@ -73,7 +129,7 @@ export function ProgrammeDetailPage({
                 {programme.detailOverview}
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              <div className="mt-8 flex flex-wrap items-center gap-3.5">
                 <button
                   type="button"
                   onClick={() => onApplyForProgramme(programme.slug)}
@@ -82,10 +138,20 @@ export function ProgrammeDetailPage({
                   <span>Enquire / Apply Now</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </button>
-                <span className="text-xs font-medium text-slate-500">
-                  Delivered at Calicut Campus with {programme.partnerName}
-                </span>
+
+                <button
+                  type="button"
+                  onClick={() => downloadProgrammeFactSheet(programme, detail)}
+                  className="inline-flex items-center gap-2 px-4 py-3 text-sm font-semibold text-[#0B2A4A] bg-white hover:bg-slate-50 border border-slate-300 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <Download className="w-4 h-4" aria-hidden="true" />
+                  <span>Fact Sheet</span>
+                </button>
               </div>
+
+              <p className="mt-4 text-xs font-medium text-slate-500">
+                Delivered at Calicut Campus with {programme.partnerName}
+              </p>
             </div>
 
             {/* Key Programme Facts & Fee Schedule */}
@@ -135,65 +201,75 @@ export function ProgrammeDetailPage({
         </div>
       </section>
 
-      {/* Curriculum Focus & Partner Details */}
-      <section className="py-12 lg:py-16 border-b border-slate-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-10">
-          <div className="lg:col-span-7">
-            <h2 className="font-display text-xl sm:text-2xl font-bold text-[#0B2A4A]">
-              Core Curriculum Focus
-            </h2>
-            <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {programme.focusAreas.map((area, idx) => (
-                <div
-                  key={area}
-                  className="p-5 border border-slate-200 rounded-xl bg-white"
+      {/* Sticky Section Navigation Rail */}
+      <nav
+        aria-label="Programme sections"
+        className="sticky top-16 z-30 bg-white/95 backdrop-blur-sm border-b border-slate-200"
+      >
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 overflow-x-auto no-scrollbar">
+          <div className="flex items-center gap-6 h-11">
+            {SECTION_NAV_ITEMS.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => jumpToSection(item.id)}
+                  className={`relative h-full text-xs font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                    isActive
+                      ? 'text-[#0B2A4A]'
+                      : 'text-slate-500 hover:text-[#0B2A4A]'
+                  }`}
                 >
-                  <span className="font-mono text-xs font-semibold text-[#5CA618]">
-                    0{idx + 1}.
-                  </span>
-                  <p className="mt-2 text-sm font-medium text-[#0B2A4A] leading-snug">
-                    {area}
-                  </p>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-10 pt-8 border-t border-slate-200">
-              <h3 className="font-display text-lg font-bold text-[#0B2A4A]">
-                Target Career Roles
-              </h3>
-              <p className="mt-2 text-sm text-slate-600">
-                Graduates from this track are prepared for roles such as:
-              </p>
-              <p className="mt-3 text-sm font-medium text-[#0B2A4A]">
-                {programme.careerRoles.join('  ·  ')}
-              </p>
-            </div>
+                  {item.label}
+                  {isActive && (
+                    <span
+                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#5CA618]"
+                      aria-hidden="true"
+                    />
+                  )}
+                </button>
+              );
+            })}
           </div>
+        </div>
+      </nav>
 
-          <div className="lg:col-span-5">
-            {partner && (
-              <div className="bg-[#0B2A4A] text-white rounded-2xl p-6 sm:p-8">
-                <p className="text-xs font-semibold text-[#7DD3FC]">
-                  Specialist Learning Partner
-                </p>
-                <h2 className="mt-2 font-display text-2xl font-bold">
-                  {partner.name}
-                </h2>
-                <p className="mt-2 text-sm text-slate-300 leading-relaxed">
-                  {partner.roleSummary}
-                </p>
-                <ul className="mt-5 pt-5 border-t border-white/15 space-y-2.5 text-sm text-slate-200">
-                  {partner.deliverables.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5">
-                      <span className="mt-2 w-1.5 h-1.5 rounded-sm bg-[#76BD43] shrink-0" aria-hidden="true" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
+      {/* Sections 01–03 */}
+      <CourseInfoSections
+        programme={programme}
+        detail={detail}
+        partner={partner}
+        onOpenMedia={setActiveMedia}
+      />
+
+      {/* Sections 04–07 */}
+      <CareerAndPeopleSections
+        programme={programme}
+        detail={detail}
+        onOpenMedia={setActiveMedia}
+        onRequestBrochureOrGuidance={() => onApplyForProgramme(programme.slug)}
+      />
+
+      {/* Bottom Enquiry CTA Strip */}
+      <section className="bg-gradient-to-r from-[#0B2A4A] via-[#0E4A73] to-[#3B7D12] py-12 lg:py-14 text-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="max-w-xl">
+            <h2 className="font-display text-2xl sm:text-3xl font-bold leading-tight">
+              Ready to Explore {programme.shortTitle}?
+            </h2>
+            <p className="mt-2 text-sm sm:text-base text-white/85">
+              Speak with our Calicut admissions advisor for fee installments, syllabus PDFs, and 2027 seat availability.
+            </p>
           </div>
+          <button
+            type="button"
+            onClick={() => onApplyForProgramme(programme.slug)}
+            className="inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold text-[#0B2A4A] bg-white hover:bg-slate-100 rounded-lg shadow-sm transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <span>Enquire / Apply Now</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </button>
         </div>
       </section>
 
@@ -225,6 +301,13 @@ export function ProgrammeDetailPage({
           </div>
         </section>
       )}
+
+      {/* Interactive Video & Photo Lightbox Modal */}
+      <ProgrammeMediaModal
+        media={activeMedia}
+        onClose={() => setActiveMedia(null)}
+        onRequestWalkthrough={() => onApplyForProgramme(programme.slug)}
+      />
     </main>
   );
 }
