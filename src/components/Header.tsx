@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, Mail, MapPin, Menu, X } from 'lucide-react';
+import { ArrowRight, Mail, MapPin, Menu, Phone, X } from 'lucide-react';
 import { MEDIA_ASSETS } from '../data/instituteData';
 
 interface HeaderProps {
@@ -36,14 +36,24 @@ export function Header({
             <span className="font-semibold text-[#A3E635]">Admissions 2027</span>
           </div>
 
-          <button
-            type="button"
-            onClick={onOpenEnquiry}
-            className="inline-flex items-center gap-1.5 text-slate-200 hover:text-white transition-colors cursor-pointer"
-          >
-            <Mail className="w-3.5 h-3.5 text-[#7DD3FC]" aria-hidden="true" />
-            <span>Contact Us</span>
-          </button>
+          <div className="flex items-center gap-4">
+            <a
+              href="tel:+917377558855"
+              className="inline-flex items-center gap-1.5 text-slate-200 hover:text-white transition-colors tabular-nums"
+            >
+              <Phone className="w-3.5 h-3.5 text-[#76BD43]" aria-hidden="true" />
+              <span>+91 73775 58855</span>
+            </a>
+            <span className="text-slate-500" aria-hidden="true">|</span>
+            <button
+              type="button"
+              onClick={onOpenEnquiry}
+              className="inline-flex items-center gap-1.5 text-slate-200 hover:text-white transition-colors cursor-pointer"
+            >
+              <Mail className="w-3.5 h-3.5 text-[#7DD3FC]" aria-hidden="true" />
+              <span>Contact Us</span>
+            </button>
+          </div>
         </div>
       </div>
 

@@ -840,6 +840,7 @@ export function downloadProgrammeFactSheet(programme: Programme, detail: Program
   <h2>Target Career Roles</h2>
   <p>${programme.careerRoles.join(' · ')}</p>
   <div class="note">
+    Yenepoya Calicut Admissions Desk: +91 73775 58855 · admissions@yenepoyacalicut.edu.in<br />
     This summary sheet is generated from Yenepoya Calicut's Admissions 2027 portal. Speak with an admissions advisor for official schedules and seat confirmation.
   </div>
 </body>

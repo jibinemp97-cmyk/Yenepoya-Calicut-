@@ -106,6 +106,12 @@ export function Footer({ onNavigateHome, onOpenDirectory, onOpenEnquiry }: Foote
             <p className="mt-1 text-xs text-slate-500">
               Admissions 2027 Desk
             </p>
+            <a
+              href="tel:+917377558855"
+              className="mt-2 inline-block text-xs font-semibold text-[#0B2A4A] hover:text-[#0099DB] tabular-nums transition-colors"
+            >
+              +91 73775 58855
+            </a>
           </div>
         </div>
 

@@ -27,21 +27,26 @@ export function AdvisorContactSection() {
               </a>
 
               <a
-                href="tel:+919072002027"
+                href="tel:+917377558855"
                 className="flex items-center gap-3.5 text-sm sm:text-base font-medium text-[#0B2A4A] hover:text-[#0099DB] transition-colors"
               >
                 <span className="w-10 h-10 rounded-full bg-[#E6F5FD] flex items-center justify-center shrink-0">
                   <Phone className="w-4 h-4 text-[#0082C0]" aria-hidden="true" />
                 </span>
-                <span className="tabular-nums">+91 90720 02027</span>
+                <span className="tabular-nums">+91 73775 58855</span>
               </a>
 
-              <div className="flex items-center gap-3.5 text-sm sm:text-base font-medium text-[#0B2A4A]">
+              <a
+                href="https://wa.me/917377558855"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-3.5 text-sm sm:text-base font-medium text-[#0B2A4A] hover:text-[#4D8E12] transition-colors"
+              >
                 <span className="w-10 h-10 rounded-full bg-[#E8F5DF] flex items-center justify-center shrink-0">
                   <MessageCircle className="w-4 h-4 text-[#4D8E12]" aria-hidden="true" />
                 </span>
-                <span className="tabular-nums">WhatsApp: +91 90720 02027</span>
-              </div>
+                <span className="tabular-nums">WhatsApp: +91 73775 58855</span>
+              </a>
             </div>
           </div>
 
