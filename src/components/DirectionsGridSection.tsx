@@ -33,15 +33,17 @@ export function DirectionsGridSection({
   return (
     <section id="directions" className="bg-white py-12 lg:py-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="text-center max-w-2xl mx-auto">
+        <div className="text-center max-w-4xl mx-auto">
           <h2
             className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0B2A4A]"
             style={{ textWrap: 'balance' }}
           >
-            Find a direction that moves you forward
+            Find the Programme That Fits Your Future.
           </h2>
-          <p className="mt-2.5 text-sm sm:text-base text-slate-600">
-            Explore all nine industry-partnered programmes across commerce, technology, and applied AI. Select any programme to open its dedicated course page.
+          <p className="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+            Career-focused programmes across commerce, technology, digital marketing and AI.
+            <br className="hidden sm:block" />{' '}
+            Find the programme that matches your interests and take the next step towards a successful future.
           </p>
         </div>
 

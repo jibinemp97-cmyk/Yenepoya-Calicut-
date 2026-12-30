@@ -33,7 +33,7 @@ export function ValuePropositionSection() {
             className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0B2A4A]"
             style={{ textWrap: 'balance' }}
           >
-            Education that connects ambition with opportunity
+            Your Future Starts with the Right Education.
           </h2>
           <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
             Yenepoya brings together academic guidance and specialist industry partners to offer future-ready programmes that build relevant skills, real-world exposure and long-term career opportunities.

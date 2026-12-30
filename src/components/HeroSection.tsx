@@ -36,7 +36,7 @@ export function HeroSection({ onExploreProgrammes, onGetGuidance }: HeroSectionP
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-20 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
           <div className="max-w-md xl:max-w-lg">
             <p className="inline-block px-3 py-1 bg-[#E8F5DF] text-[#2F6107] text-xs font-bold tracking-wider uppercase rounded-md">
-              Admissions Opening 2027
+              Admission Open 2027
             </p>
 
             <h1
@@ -51,7 +51,7 @@ export function HeroSection({ onExploreProgrammes, onGetGuidance }: HeroSectionP
             </h1>
 
             <p className="mt-5 text-base sm:text-lg text-slate-800 leading-relaxed max-w-md font-medium">
-              Industry-aligned programmes, expert learning partners and the trusted Yenepoya name — now in Calicut.
+              Industry-aligned programmes, expert learning partners and placement opportunities to help you build a successful career - with the trusted Yenepoya name, now in Calicut.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3.5">
