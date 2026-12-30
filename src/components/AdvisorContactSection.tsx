@@ -1,4 +1,4 @@
-import { Mail, MessageCircle, Phone } from 'lucide-react';
+import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { UnifiedEnquiryForm } from './UnifiedEnquiryForm';
 
 export function AdvisorContactSection() {
@@ -47,6 +47,13 @@ export function AdvisorContactSection() {
                 </span>
                 <span className="tabular-nums">WhatsApp: +91 73775 58855</span>
               </a>
+
+              <div className="flex items-center gap-3.5 text-sm sm:text-base font-medium text-[#0B2A4A]">
+                <span className="w-10 h-10 rounded-full bg-[#E6F5FD] flex items-center justify-center shrink-0">
+                  <MapPin className="w-4 h-4 text-[#0082C0]" aria-hidden="true" />
+                </span>
+                <span>WTC Learning Park | Hilite City | Calicut</span>
+              </div>
             </div>
           </div>
 

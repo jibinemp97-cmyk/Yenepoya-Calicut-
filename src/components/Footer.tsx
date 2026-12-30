@@ -101,7 +101,7 @@ export function Footer({ onNavigateHome, onOpenDirectory, onOpenEnquiry }: Foote
               Campus
             </h3>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Calicut, Kerala
+              WTC Learning Park | Hilite City | Calicut
             </p>
             <p className="mt-1 text-xs text-slate-500">
               Admissions 2027 Desk

@@ -30,7 +30,7 @@ export function Header({
           <div className="flex items-center gap-3 text-slate-200">
             <span className="inline-flex items-center gap-1.5">
               <MapPin className="w-3.5 h-3.5 text-[#76BD43]" aria-hidden="true" />
-              <span>Calicut, Kerala</span>
+              <span>WTC Learning Park | Hilite City | Calicut</span>
             </span>
             <span className="text-slate-500" aria-hidden="true">|</span>
             <span className="font-semibold text-[#A3E635]">Admissions 2027</span>

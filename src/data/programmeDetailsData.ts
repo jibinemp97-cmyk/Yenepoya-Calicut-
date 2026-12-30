@@ -333,7 +333,7 @@ export const PROGRAMME_RICH_DETAILS: Record<string, ProgrammeRichDetail> = {
       duration: '03:40',
       presenter: 'Dr. Raghavan Nair & CA Meera Krishnan',
       summary: 'Explore how the three-year B.Com degree integrates global ACCA papers, lab-based financial modeling, and career mentorship at our Calicut campus.',
-      posterSrc: '/src/assets/images/dir_commerce_accounting_1797829487751.jpg',
+      posterSrc: '/src/assets/images/kerala_prog_bcom_acca_1798627383417.jpg',
       agenda: [
         'Degree + ACCA paper exemption structure explained',
         'A week inside the Calicut commerce & CBE lab',
@@ -817,7 +817,7 @@ export function downloadProgrammeFactSheet(programme: Programme, detail: Program
 </style>
 </head>
 <body>
-  <div class="meta">Yenepoya (Deemed to be University) · Calicut, Kerala · Admissions 2027</div>
+  <div class="meta">Yenepoya (Deemed to be University) · WTC Learning Park | Hilite City | Calicut · Admissions 2027</div>
   <h1>${programme.title}</h1>
   <p>${programme.detailOverview}</p>
   <h2>Key Specifications</h2>
@@ -840,7 +840,7 @@ export function downloadProgrammeFactSheet(programme: Programme, detail: Program
   <h2>Target Career Roles</h2>
   <p>${programme.careerRoles.join(' · ')}</p>
   <div class="note">
-    Yenepoya Calicut Admissions Desk: +91 73775 58855 · admissions@yenepoyacalicut.edu.in<br />
+    WTC Learning Park | Hilite City | Calicut · +91 73775 58855 · admissions@yenepoyacalicut.edu.in<br />
     This summary sheet is generated from Yenepoya Calicut's Admissions 2027 portal. Speak with an admissions advisor for official schedules and seat confirmation.
   </div>
 </body>

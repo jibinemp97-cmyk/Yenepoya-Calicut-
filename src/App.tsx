@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { AboutYenepoyaUniversitySection } from './components/AboutYenepoyaUniversitySection';
 import { AdmissionJourneyAndCtaSection } from './components/AdmissionJourneyAndCtaSection';
 import { AdvisorContactSection } from './components/AdvisorContactSection';
 import { DirectionsGridSection } from './components/DirectionsGridSection';
@@ -137,6 +138,8 @@ export default function App() {
           <DirectionsGridSection
             onSelectProgramme={openProgrammeDetail}
           />
+
+          <AboutYenepoyaUniversitySection />
 
           <PartnershipDiagramSection
             onSelectPartner={(partnerId) => openDirectory('all', partnerId)}

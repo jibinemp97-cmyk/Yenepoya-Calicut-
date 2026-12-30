@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, MapPin } from 'lucide-react';
 import { MEDIA_ASSETS } from '../data/instituteData';
 
 interface KozhikodeCampusBannerProps {
@@ -41,10 +41,14 @@ export function KozhikodeCampusBanner({ onDiscoverInstitute }: KozhikodeCampusBa
                 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0B2A4A] leading-tight"
                 style={{ textWrap: 'balance' }}
               >
-                Your next chapter starts in Calicut
+                Learn in Calicut. Build a Career Anywhere.
               </h2>
               <p className="mt-3.5 text-sm sm:text-base text-slate-600 leading-relaxed">
                 Be part of a focused learning environment in Calicut, with industry-relevant programmes, expert guidance and a vibrant student community.
+              </p>
+              <p className="mt-4 inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#0B2A4A]">
+                <MapPin className="w-4 h-4 text-[#5CA618] shrink-0" aria-hidden="true" />
+                <span>WTC Learning Park | Hilite City | Calicut</span>
               </p>
               <div className="mt-6">
                 <button
